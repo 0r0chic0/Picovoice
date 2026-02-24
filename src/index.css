@@ -1,0 +1,244 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+:root {
+  --bg: #0c0c0e;
+  --surface: #141417;
+  --border: #25252a;
+  --text: #eae9e6;
+  --text-muted: #7a7976;
+  --accent: #c9a227;
+  --accent-soft: rgba(201, 162, 39, 0.15);
+}
+
+body {
+  margin: 0;
+  font-family: "DM Sans", system-ui, sans-serif;
+  line-height: 1.6;
+  background: var(--bg);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.app {
+  text-align: left;
+  padding: 3rem 2rem;
+  max-width: 32rem;
+}
+
+.app__title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  margin: 0 0 0.5rem;
+  color: var(--text);
+}
+
+.app__subtitle {
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+  margin: 0 0 2rem;
+}
+
+.app__btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  padding: 0.625rem 1.25rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s, border-color 0.2s, color 0.2s;
+}
+
+.app__btn:hover {
+  background: var(--border);
+  border-color: var(--text-muted);
+}
+
+.app__btn:active {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.app__fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.app__label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.375rem;
+}
+
+.app__label-text {
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text-muted);
+}
+
+.app__input {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text);
+  padding: 0.5rem 0.75rem;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  resize: vertical;
+}
+
+.app__input::placeholder {
+  color: var(--text-muted);
+}
+
+.app__input:focus {
+  outline: none;
+  border-color: var(--text-muted);
+}
+
+.app__btn {
+  margin-bottom: 1.5rem;
+}
+
+.app__diff {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.app__diff-content {
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  word-break: break-word;
+}
+
+.app__diff-added {
+  background: rgba(46, 160, 67, 0.25);
+  color: #6bcf7d;
+}
+
+.app__diff-removed {
+  background: rgba(248, 81, 73, 0.2);
+  color: #f88078;
+}
+
+.app__diff-substitute {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app__alignment {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.app__alignment-box {
+  gap: 0 0.5rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  font-size: 0.9375rem;
+  font-family: inherit;
+  line-height: 1.8;
+  align-items: baseline;
+}
+
+.app__alignment-cell {
+  padding: 0.125rem 0.25rem;
+  border-radius: 4px;
+  white-space: nowrap;
+  animation: app__cell-enter 0.25s ease-out;
+}
+
+@keyframes app__cell-enter {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app__alignment-cell--empty {
+  min-width: 0.5rem;
+  min-height: 1.25em;
+}
+
+.app__alignment-cell--match {
+  color: var(--text);
+}
+
+.app__alignment-cell--removed {
+  background: rgba(248, 81, 73, 0.2);
+  color: #f88078;
+}
+
+.app__alignment-cell--added {
+  background: rgba(46, 160, 67, 0.25);
+  color: #6bcf7d;
+}
+
+.app__alignment-cell--substitute {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.app__stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.app__stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+
+.app__stat--wer .app__stat-value {
+  color: var(--accent);
+  font-weight: 600;
+}
+
+.app__stat-label {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.app__stat-value {
+  font-size: 1.25rem;
+  font-weight: 500;
+  color: var(--text);
+}
